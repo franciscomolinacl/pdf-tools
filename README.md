@@ -104,6 +104,7 @@ pdf-tools/
 │   ├── AppRun
 │   └── make_icon.py
 ├── THIRD_PARTY_LICENSES.md
+├── CHANGELOG.md
 └── pyproject.toml
 ```
 
