@@ -95,6 +95,7 @@ pdf-tools/
 │   ├── cli.py              # CLI con argparse
 │   └── gui/                # PySide6 (widgets, paneles, ventana)
 ├── tests/                  # pytest
+├── licenses/               # textos de licencias de terceros
 ├── packaging/
 │   ├── PDFTools.spec       # bundle PyInstaller optimizado
 │   ├── build_appimage.sh   # ensambla el AppImage
@@ -102,6 +103,7 @@ pdf-tools/
 │   ├── pdftools.desktop
 │   ├── AppRun
 │   └── make_icon.py
+├── THIRD_PARTY_LICENSES.md
 └── pyproject.toml
 ```
 
@@ -145,10 +147,14 @@ Características del paquete:
   (Ubuntu 22.04+, Debian 12+, Fedora 36+, etc.). Probado en Fedora 45 con
   X11 y Wayland.
 - Incluye Python 3.10, Qt/PySide6, pdfium, pypdf, img2pdf y Pillow.
+- Incluye los textos de licencia del proyecto y de terceros en
+  `usr/share/doc/pdftools/` (también en [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)).
 - No escribe configuración: se puede ejecutar desde un USB.
 - Los plugins de Qt no usados (WebEngine, Quick/Qml, temas GTK/KDE, traducciones,
   codecs de imagen extra) se filtran en `packaging/PDFTools.spec`: de ~334 MB a
   ~154 MB sin comprimir (~58 MB de AppImage).
+- La build genera `release/SHA256SUMS` para verificar la descarga:
+  `sha256sum -c SHA256SUMS`.
 
 Para integrarlo en el menú de aplicaciones: [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher)
 o extraer el AppDir y copiar `pdftools.desktop` + `pdftools.png` a

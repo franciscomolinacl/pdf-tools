@@ -40,6 +40,17 @@ rm -rf build-ubuntu dist-ubuntu
   --distpath /src/dist-ubuntu \
   --workpath /src/build-ubuntu \
   /src/packaging/PDFTools.spec
+
+echo "==> Versiones empaquetadas"
+/opt/venv/bin/python - <<'"'"'PY'"'"'
+import importlib.metadata as md
+for name in ("PySide6", "pypdf", "pypdfium2", "img2pdf", "pikepdf", "lxml", "Pillow", "pyinstaller"):
+    try:
+        print(f"{name}=={md.version(name)}")
+    except md.PackageNotFoundError:
+        pass
+PY
+echo "==> glibc del build: $(ldd --version | head -1)"
 '
 
 echo "==> Bundle generado: $ROOT/dist-ubuntu/PDFTools"

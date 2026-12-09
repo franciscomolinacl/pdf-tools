@@ -46,7 +46,10 @@ cp "$ROOT/packaging/pdftools.desktop" "$APPDIR/pdftools.desktop"
 cp "$ROOT/packaging/pdftools.desktop" "$APPDIR/usr/share/applications/"
 cp "$ROOT/packaging/pdftools.png" "$APPDIR/pdftools.png"
 cp "$ROOT/packaging/pdftools.png" "$APPDIR/usr/share/icons/hicolor/512x512/apps/"
-cp "$ROOT/README.md" "$ROOT/LICENSE" "$APPDIR/usr/share/doc/pdftools/"
+cp "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_LICENSES.md" \
+   "$APPDIR/usr/share/doc/pdftools/"
+mkdir -p "$APPDIR/usr/share/doc/pdftools/licenses"
+cp "$ROOT/licenses/"*.txt "$APPDIR/usr/share/doc/pdftools/licenses/"
 chmod +x "$APPDIR/AppRun" "$APPDIR/usr/bin/PDFTools"
 ln -sf pdftools.png "$APPDIR/.DirIcon"
 
@@ -64,3 +67,7 @@ ARCH="$ARCH" "$APPIMAGETOOL" --appimage-extract-and-run --no-appstream \
   "$APPDIR" "$OUTPUT"
 
 echo "==> Listo: $OUTPUT ($(du -h "$OUTPUT" | cut -f1))"
+
+echo "==> Generando SHA256SUMS"
+(cd "$RELEASE" && sha256sum "$(basename "$OUTPUT")" > SHA256SUMS)
+cat "$RELEASE/SHA256SUMS"
