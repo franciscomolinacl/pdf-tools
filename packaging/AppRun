@@ -1,0 +1,4 @@
+#!/bin/sh
+# AppRun del AppImage: delega en el binario empaquetado por PyInstaller.
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/bin/PDFTools" "$@"

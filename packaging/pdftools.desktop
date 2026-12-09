@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Tools
+GenericName=Herramientas PDF
+Comment=Unir, dividir, convertir y organizar archivos PDF
+Exec=PDFTools
+Icon=pdftools
+Terminal=false
+Categories=Office;Utility;
+Keywords=PDF;unir;dividir;convertir;rotar;
+StartupWMClass=PDFTools

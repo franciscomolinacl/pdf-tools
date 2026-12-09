@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdftools"
+version = "0.1.0"
+description = "Herramientas PDF de escritorio, portables y multiplataforma (estilo ilovepdf)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "PDF Tools contributors" }]
+keywords = ["pdf", "qt", "desktop", "tools", "portable"]
+dependencies = [
+    "pypdf>=4.0",
+    "pypdfium2>=4.0",
+    "img2pdf>=0.5",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+pdftools = "pdftools.cli:main"
+pdftools-gui = "pdftools.gui.app:main"
+
+[tool.setuptools.packages.find]
+include = ["pdftools*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Empaquetado
+*.spec.bak
+AppDir/
+*.AppImage
+*.exe
+release/
+build-*/
+dist-*/
+packaging/tools/
+
+# Sistema
+.DS_Store
+Thumbs.db
