@@ -10,15 +10,22 @@ from pathlib import Path
 from . import __version__
 from .core.errors import PdfToolsError
 from .core.operations import (
+    COMPRESSION_MODES,
+    PAGE_NUMBER_POSITIONS,
+    add_page_numbers,
+    add_watermark,
+    compress_pdf,
     extract_pages,
     get_metadata,
     images_to_pdf,
     merge_pdfs,
     pdf_to_images,
+    protect_pdf,
     reorder_pages,
     rotate_pages,
     set_metadata,
     split_pdf,
+    unprotect_pdf,
 )
 
 
@@ -81,6 +88,75 @@ def _build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("images", help="Convertir imágenes en un PDF.")
     p.add_argument("images", nargs="+", help="Imágenes de entrada, en orden.")
     p.add_argument("-o", "--output", required=True, help="PDF de salida.")
+
+    # compress
+    p = sub.add_parser("compress", help="Reducir el tamaño de un PDF.")
+    p.add_argument("input", help="PDF de entrada.")
+    p.add_argument("-o", "--output", required=True, help="PDF de salida.")
+    p.add_argument(
+        "--mode",
+        choices=COMPRESSION_MODES,
+        default="lossless",
+        help="lossless = sin perder calidad; raster = recomprime páginas (defecto: lossless).",
+    )
+    p.add_argument("--dpi", type=int, default=150, help="DPI para modo raster.")
+    p.add_argument("--quality", type=int, default=80, help="Calidad JPEG (1-95).")
+
+    # watermark
+    p = sub.add_parser("watermark", help="Añadir una marca de agua de texto.")
+    p.add_argument("input", help="PDF de entrada.")
+    p.add_argument("-o", "--output", required=True, help="PDF de salida.")
+    p.add_argument("--text", required=True, help="Texto de la marca de agua.")
+    p.add_argument("--pages", default="all", help="Páginas (defecto: all).")
+    p.add_argument("--opacity", type=float, default=0.15, help="Opacidad 0.01-1.")
+    p.add_argument("--angle", type=float, default=45, help="Ángulo en grados.")
+    p.add_argument(
+        "--font-size",
+        type=float,
+        default=0,
+        help="Tamaño de fuente; 0 = automático.",
+    )
+
+    # page numbers
+    p = sub.add_parser("number", help="Añadir numeración de páginas.")
+    p.add_argument("input", help="PDF de entrada.")
+    p.add_argument("-o", "--output", required=True, help="PDF de salida.")
+    p.add_argument("--pages", default="all", help="Páginas (defecto: all).")
+    p.add_argument(
+        "--position",
+        choices=PAGE_NUMBER_POSITIONS,
+        default="bottom-center",
+        help="Posición del número.",
+    )
+    p.add_argument("--start", type=int, default=1, help="Número inicial.")
+    p.add_argument("--font-size", type=float, default=10, help="Tamaño de fuente.")
+
+    # protect
+    p = sub.add_parser("protect", help="Proteger un PDF con contraseña AES-256.")
+    p.add_argument("input", help="PDF de entrada.")
+    p.add_argument("-o", "--output", required=True, help="PDF de salida.")
+    p.add_argument("--password", required=True, help="Contraseña de apertura.")
+    p.add_argument("--owner-password", help="Contraseña de propietario (opcional).")
+    p.add_argument(
+        "--no-print",
+        action="store_true",
+        help="Impedir la impresión (advertencia: no todos los visores lo respetan).",
+    )
+    p.add_argument(
+        "--no-copy",
+        action="store_true",
+        help="Impedir la extracción de texto (advertencia: no todos los visores lo respetan).",
+    )
+
+    # unprotect
+    p = sub.add_parser("unprotect", help="Quitar la contraseña de un PDF.")
+    p.add_argument("input", help="PDF de entrada.")
+    p.add_argument("-o", "--output", required=True, help="PDF de salida.")
+    p.add_argument(
+        "--password",
+        default="",
+        help="Contraseña actual; déjalo vacío si el PDF solo tiene restricciones.",
+    )
 
     # pdf2img
     p = sub.add_parser("pdf2img", help="Convertir un PDF en imágenes.")
@@ -146,6 +222,52 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif args.command == "images":
             _print_paths(images_to_pdf(args.images, args.output))
+        elif args.command == "compress":
+            _print_paths(
+                compress_pdf(
+                    args.input,
+                    args.output,
+                    mode=args.mode,
+                    dpi=args.dpi,
+                    quality=args.quality,
+                )
+            )
+        elif args.command == "watermark":
+            _print_paths(
+                add_watermark(
+                    args.input,
+                    args.output,
+                    args.text,
+                    pages=args.pages,
+                    opacity=args.opacity,
+                    angle=args.angle,
+                    font_size=args.font_size or None,
+                )
+            )
+        elif args.command == "number":
+            _print_paths(
+                add_page_numbers(
+                    args.input,
+                    args.output,
+                    pages=args.pages,
+                    position=args.position,
+                    start=args.start,
+                    font_size=args.font_size,
+                )
+            )
+        elif args.command == "protect":
+            _print_paths(
+                protect_pdf(
+                    args.input,
+                    args.output,
+                    args.password,
+                    owner_password=args.owner_password,
+                    allow_printing=not args.no_print,
+                    allow_copying=not args.no_copy,
+                )
+            )
+        elif args.command == "unprotect":
+            _print_paths(unprotect_pdf(args.input, args.output, args.password))
         elif args.command == "pdf2img":
             _print_paths(
                 pdf_to_images(

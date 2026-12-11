@@ -45,6 +45,18 @@ TOOLS: tuple[Tool, ...] = (
         "Editar",
     ),
     Tool(
+        "watermark",
+        "Marca de agua",
+        "Añade un texto semitransparente sobre las páginas del PDF.",
+        "Editar",
+    ),
+    Tool(
+        "page_numbers",
+        "Numerar páginas",
+        "Añade «Página N de M» en la esquina o el centro que elijas.",
+        "Editar",
+    ),
+    Tool(
         "images_to_pdf",
         "Imágenes a PDF",
         "Convierte imágenes PNG, JPG, TIFF… en un PDF.",
@@ -57,9 +69,27 @@ TOOLS: tuple[Tool, ...] = (
         "Convertir",
     ),
     Tool(
+        "compress",
+        "Comprimir PDF",
+        "Reduce el tamaño sin perder calidad o rasterizando páginas escaneadas.",
+        "Optimizar",
+    ),
+    Tool(
+        "protect",
+        "Proteger PDF",
+        "Añade una contraseña AES-256 o quita la protección existente.",
+        "Seguridad",
+    ),
+    Tool(
         "metadata",
         "Metadatos",
         "Consulta título, autor y demás información del documento.",
+        "Información",
+    ),
+    Tool(
+        "edit_metadata",
+        "Editar metadatos",
+        "Cambia el título, autor, asunto o palabras clave del PDF.",
         "Información",
     ),
 )

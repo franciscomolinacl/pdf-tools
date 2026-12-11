@@ -13,14 +13,19 @@ from PySide6.QtWidgets import (
 
 from ..core.registry import TOOLS
 from .panels import (
+    CompressPanel,
+    EditMetadataPanel,
     ExtractPanel,
     ImagesToPdfPanel,
     MergePanel,
     MetadataPanel,
+    PageNumbersPanel,
     PdfToImagesPanel,
+    ProtectPanel,
     ReorderPanel,
     RotatePanel,
     SplitPanel,
+    WatermarkPanel,
 )
 
 
@@ -31,9 +36,14 @@ def _create_panels() -> dict[str, "object"]:
         "extract": ExtractPanel(),
         "reorder": ReorderPanel(),
         "rotate": RotatePanel(),
+        "watermark": WatermarkPanel(),
+        "page_numbers": PageNumbersPanel(),
         "images_to_pdf": ImagesToPdfPanel(),
         "pdf_to_images": PdfToImagesPanel(),
+        "compress": CompressPanel(),
+        "protect": ProtectPanel(),
         "metadata": MetadataPanel(),
+        "edit_metadata": EditMetadataPanel(),
     }
 
 
