@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pdftools"
-version = "0.1.0"
+version = "0.2.0"
 description = "Herramientas PDF de escritorio, portables y multiplataforma (estilo ilovepdf)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -16,6 +16,7 @@ dependencies = [
     "pypdfium2>=4.0",
     "img2pdf>=0.5",
     "Pillow>=10.0",
+    "pikepdf>=8.0",
 ]
 
 [project.optional-dependencies]

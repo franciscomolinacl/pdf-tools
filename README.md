@@ -4,7 +4,7 @@ Herramientas PDF de escritorio, **multiplataforma** (Linux y Windows) y **portab
 inspiradas en la experiencia de ilovepdf. Interfaz Qt + línea de comandos, sobre un
 núcleo de operaciones independiente y testeado.
 
-## Estado actual (MVP)
+## Estado actual (V2)
 
 | Herramienta | GUI | CLI |
 |---|---|---|
@@ -13,10 +13,14 @@ núcleo de operaciones independiente y testeado.
 | Extraer páginas | ✅ | `extract` |
 | Reordenar páginas | ✅ | `reorder` |
 | Rotar páginas | ✅ | `rotate` |
+| Comprimir PDF (sin pérdida / raster) | ✅ | `compress` |
+| Marca de agua | ✅ | `watermark` |
+| Numerar páginas | ✅ | `number` |
 | Imágenes → PDF | ✅ | `images` |
 | PDF → imágenes (PNG/JPG) | ✅ | `pdf2img` |
 | Leer metadatos | ✅ | `metadata` |
-| Editar metadatos | — | `set-metadata` |
+| Editar metadatos | ✅ | `set-metadata` |
+| Proteger / desproteger | ✅ | `protect` / `unprotect` |
 
 La app **no escribe configuración ni caché**: todo lo que genera va donde tú indiques.
 Eso la hace portable de facto (puede ejecutarse desde un USB).
@@ -25,6 +29,7 @@ Eso la hace portable de facto (puede ejecutarse desde un USB).
 
 - Python 3.10+
 - PySide6 (solo para la GUI)
+- pikepdf (para proteger/desproteger; incluye qpdf)
 
 ## Instalación para desarrollo
 
@@ -74,6 +79,19 @@ pdftools rotate documento.pdf -o rotado.pdf --pages all --degrees 90
 pdftools images -o fotos.pdf foto1.png foto2.jpg
 pdftools pdf2img documento.pdf -o imagenes/ --dpi 150 --format png --pages 1-2
 
+# Optimizar
+pdftools compress documento.pdf -o ligero.pdf
+pdftools compress escaneado.pdf -o ligero.pdf --mode raster --dpi 150 --quality 75
+
+# Marca de agua y numeración
+pdftools watermark documento.pdf -o marca.pdf --text "BORRADOR" --opacity 0.2 --angle 45
+pdftools number documento.pdf -o numerado.pdf --position bottom-right --start 1
+
+# Seguridad
+pdftools protect documento.pdf -o protegido.pdf --password "clave"
+pdftools protect documento.pdf -o restringido.pdf --password "clave" --no-copy
+pdftools unprotect protegido.pdf -o libre.pdf --password "clave"
+
 # Metadatos
 pdftools metadata documento.pdf
 pdftools metadata documento.pdf --json
@@ -88,7 +106,7 @@ Sintaxis de páginas: `all`, `1`, `1,3,5`, `2-4`, `1-3,7`, rangos abiertos `-3` 
 pdf-tools/
 ├── pdftools/
 │   ├── core/
-│   │   ├── operations/     # lógica pura (merge, split, transform, convert, metadata)
+│   │   ├── operations/     # lógica pura (merge, split, transform, convert, markup, optimize, security, metadata)
 │   │   ├── pdfio.py        # apertura/escritura segura de PDFs
 │   │   ├── pages.py        # parseo de rangos y rotaciones
 │   │   └── registry.py     # catálogo de herramientas
@@ -122,25 +140,30 @@ python -m pytest
 El objetivo es distribuir **sin instalar Python ni dependencias** en la máquina
 destino. El paquete generado para Linux es un **AppImage** de un solo archivo.
 
-### AppImage ya generado
+### AppImage
+
+La build de la V2 genera:
 
 ```
-release/PDFTools-0.1.0-x86_64.AppImage
+release/PDFTools-0.2.0-x86_64.AppImage
 ```
 
 ```bash
 cd pdf-tools
-chmod +x release/PDFTools-0.1.0-x86_64.AppImage
+chmod +x release/PDFTools-0.2.0-x86_64.AppImage
 
-./release/PDFTools-0.1.0-x86_64.AppImage              # abre la GUI
-./release/PDFTools-0.1.0-x86_64.AppImage --cli --help # misma app, modo CLI
+./release/PDFTools-0.2.0-x86_64.AppImage              # abre la GUI
+./release/PDFTools-0.2.0-x86_64.AppImage --cli --help # misma app, modo CLI
 ```
 
 Si el sistema no tiene FUSE:
 
 ```bash
-./release/PDFTools-0.1.0-x86_64.AppImage --appimage-extract-and-run
+./release/PDFTools-0.2.0-x86_64.AppImage --appimage-extract-and-run
 ```
+
+> El release publicado más reciente es **0.1.0**; el AppImage 0.2.0 se
+> publicará cuando termine el empaquetado.
 
 Características del paquete:
 
@@ -196,8 +219,8 @@ A medio plazo conviene firmar el binario para evitar avisos de SmartScreen.
 
 ### Notas de portabilidad
 
-- `pypdf` e `img2pdf` son Python puro; `pypdfium2` incluye pdfium en el wheel.
-  El MVP no necesita qpdf, Ghostscript ni poppler.
+- `pypdf` e `img2pdf` son Python puro; `pypdfium2` incluye pdfium y `pikepdf`
+  incluye qpdf en sus wheels. La app no necesita Ghostscript ni poppler.
 - Si más adelante añades OCR (Tesseract) o compresión con Ghostscript, **empaqueta
   esos binarios** por plataforma en `resources/bin/<os>/` y resuélvelos relativos
   al ejecutable.
@@ -207,7 +230,7 @@ A medio plazo conviene firmar el binario para evitar avisos de SmartScreen.
 ## Hoja de ruta
 
 1. **MVP (hecho)**: organizar páginas, conversiones básicas, metadatos.
-2. **V2**: comprimir, marca de agua, numeración, proteger/desproteger, editar metadatos en GUI.
+2. **V2 (hecho)**: comprimir, marca de agua, numeración, proteger/desproteger, editar metadatos en GUI.
 3. **V3**: OCR, Office ↔ PDF (LibreOffice headless), firma digital (`pyhanko`).
 4. **Pulido**: arrastrar y soltar, presets, cola por lotes, historial, i18n.
 
