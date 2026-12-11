@@ -253,9 +253,6 @@ Dependencias principales y sus licencias:
 - **pypdfium2**: Apache-2.0 / BSD-3-Clause.
 - **Pillow**: MIT-CMU.
 
-Antes de publicar binarios conviene incluir los textos/avisos de estas
-dependencias en el paquete (por ejemplo, un `THIRD_PARTY_LICENSES`).
+## Captura
 
-Si en el futuro integras componentes **AGPL** (PyMuPDF, Ghostscript), el conjunto
-distribuido quedará sujeto a AGPL; valora entonces si asumirlo o usar alternativas
-permisivas.
+![Interfaz gráfica de PDF Tools](pdf-tools.png)
