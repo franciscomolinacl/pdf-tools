@@ -162,8 +162,8 @@ Si el sistema no tiene FUSE:
 ./release/PDFTools-0.2.0-x86_64.AppImage --appimage-extract-and-run
 ```
 
-> El release publicado más reciente es **0.1.0**; el AppImage 0.2.0 se
-> publicará cuando termine el empaquetado.
+> Descarga el AppImage 0.2.0 y su `SHA256SUMS` desde la sección
+> [Releases](https://github.com/franciscomolinacl/pdf-tools/releases).
 
 Características del paquete:
 

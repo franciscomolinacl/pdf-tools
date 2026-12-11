@@ -6,9 +6,9 @@ portable y sus licencias. Los textos completos están en el directorio
 [`licenses/`](licenses/).
 
 Paquete de referencia: **PDF Tools 0.2.0**, AppImage Linux x86_64, compilado en
-Ubuntu 22.04 (glibc 2.35). Las versiones de las dependencias son las verificadas
-en el último AppImage construido (0.1.0); se revisarán al recompilar el 0.2.0 y
-pueden variar ligeramente con dependencias más recientes.
+Ubuntu 22.04 (glibc 2.35). Las versiones de las dependencias están verificadas en
+ese AppImage; pueden variar ligeramente al recompilar con dependencias más
+recientes.
 
 ## Dependencias directas de la aplicación
 
