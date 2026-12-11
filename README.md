@@ -170,7 +170,7 @@ Características del paquete:
 - **x86_64**, compilado en Ubuntu 22.04 → requiere **glibc ≥ 2.35**
   (Ubuntu 22.04+, Debian 12+, Fedora 36+, etc.). Probado en Fedora 45 con
   X11 y Wayland.
-- Incluye Python 3.10, Qt/PySide6, pdfium, pypdf, img2pdf y Pillow.
+- Incluye Python 3.10, Qt/PySide6, pdfium, pypdf, img2pdf, pikepdf (con qpdf) y Pillow.
 - Incluye los textos de licencia del proyecto y de terceros en
   `usr/share/doc/pdftools/` (también en [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)).
 - No escribe configuración: se puede ejecutar desde un USB.

@@ -32,7 +32,8 @@ apt-get install -y -qq --no-install-recommends \
 python3 -m venv /opt/venv
 /opt/venv/bin/pip install -q --upgrade pip
 /opt/venv/bin/pip install -q \
-  "pypdf>=4" "pypdfium2>=4" "img2pdf>=0.5" "Pillow>=10" "PySide6>=6.6" pyinstaller
+  "pypdf>=4" "pypdfium2>=4" "img2pdf>=0.5" "Pillow>=10" "PySide6>=6.6" \
+  "pikepdf>=8" pyinstaller
 
 cd /src
 rm -rf build-ubuntu dist-ubuntu
